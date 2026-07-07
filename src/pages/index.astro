@@ -1,0 +1,110 @@
+---
+import MainLayout from "@src/layouts/MainLayout.astro";
+---
+
+<MainLayout title="澜青旅行社 - 无锡旅游 | 太湖明珠深度游" description="澜青旅行社带您探索无锡·发现太湖明珠的魅力。鼋头渚赏樱、灵山大佛祈福、拈花湾禅意之旅、三国水浒城穿越古今——无锡旅游一站式服务。电话：400-858-0518">
+  <section class="relative flex min-h-[90vh] items-center overflow-hidden py-16" style="background-image:url('/img/hero.jpg');background-size:cover;background-position:center;">
+    <div class="absolute inset-0 bg-black/55"></div>
+    <div class="absolute inset-x-0 bottom-0 h-20 bg-linear-to-b from-transparent to-stone-950/70"></div>
+    <div class="relative z-20 w-full">
+      <div class="mx-auto max-w-6xl px-4 py-16 lg:py-24">
+        <div class="max-w-2xl">
+          <span class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/50 px-6 py-2 text-sm text-stone-800">
+            无锡本地专业旅行社
+          </span>
+          <h1 class="mt-4 text-4xl font-semibold tracking-tight text-white drop-shadow-lg sm:text-5xl">
+            探索无锡·发现太湖明珠的魅力
+          </h1>
+          <p class="mt-4 text-base leading-relaxed text-white/90 drop-shadow sm:text-lg">
+            从鼋头渚的太湖烟波到灵山大佛的庄严慈悲，从拈花湾的禅意慢生活到三国水浒城的千古传奇——澜青旅行社为您精心打造每一段无锡之旅，让您感受这座太湖明珠的迷人魅力。
+          </p>
+          <div class="flex items-center gap-4 pt-4">
+            <div class="flex -space-x-3">
+              <div class="h-12 w-12 rounded-full bg-stone-800 border-2 border-white/50 object-cover"></div>
+              <div class="h-12 w-12 rounded-full bg-stone-800 border-2 border-white/50 object-cover"></div>
+              <div class="h-12 w-12 rounded-full bg-stone-800 border-2 border-white/50 object-cover"></div>
+              <div class="h-12 w-12 rounded-full bg-stone-800 border-2 border-white/50 object-cover"></div>
+            </div>
+            <div class="flex items-center gap-1">
+              <span class="text-amber-400">★★★★★</span>
+            </div>
+            <span class="text-sm text-white/80 drop-shadow">900+ 好评</span>
+          </div>
+          <div class="mt-8 flex flex-wrap gap-4">
+            <a href="/tours" class="inline-flex items-center justify-center rounded-xl bg-[#0077b6] hover:bg-[#005f8a] text-white px-6 py-3 font-medium transition">旅游路线</a>
+            <a href="/about" class="inline-flex items-center justify-center rounded-xl bg-stone-700 hover:bg-stone-800 text-white px-6 py-3 font-medium transition">关于我们</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="relative py-16 md:py-20 overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="mb-12 text-center">
+        <h2 class="text-3xl md:text-4xl font-semibold text-white">为什么选择澜青旅行社？</h2>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="rounded-2xl bg-stone-800/40 border border-white/5 p-6 text-center">
+          <div class="text-3xl mb-4" style="color:#0077b6">👥</div>
+          <h3 class="text-lg font-semibold text-white mb-2">专业导游团队</h3>
+          <p class="text-white/60 text-sm">所有导游均为无锡本地持证导游，熟悉无锡历史文化，讲解生动有趣。</p>
+        </div>
+        <div class="rounded-2xl bg-stone-800/40 border border-white/5 p-6 text-center">
+          <div class="text-3xl mb-4" style="color:#f48fb1">🛡️</div>
+          <h3 class="text-lg font-semibold text-white mb-2">品质保证</h3>
+          <p class="text-white/60 text-sm">正规旅行社资质，全程透明消费，无隐形购物，让您安心出游。</p>
+        </div>
+        <div class="rounded-2xl bg-stone-800/40 border border-white/5 p-6 text-center">
+          <div class="text-3xl mb-4" style="color:#00b4d8">🧭</div>
+          <h3 class="text-lg font-semibold text-white mb-2">深度体验</h3>
+          <p class="text-white/60 text-sm">不走马观花，每一条路线都精心设计，带您发现无锡的独特魅力。</p>
+        </div>
+        <div class="rounded-2xl bg-stone-800/40 border border-white/5 p-6 text-center">
+          <div class="text-3xl mb-4" style="color:#0077b6">🎧</div>
+          <h3 class="text-lg font-semibold text-white mb-2">24小时客服</h3>
+          <p class="text-white/60 text-sm">行程中遇到任何问题，随时拨打 400-858-0518，我们立即为您解决。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="relative py-16 md:py-20 overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+        <div>
+          <div class="rounded-2xl w-full h-64 bg-stone-800/60 border border-white/5 flex items-center justify-center">
+            <span class="text-white/30 text-lg">太湖风光</span>
+          </div>
+        </div>
+        <div>
+          <h2 class="text-3xl md:text-4xl font-semibold text-white mb-6">深耕无锡·用心服务</h2>
+          <p class="text-white/70 leading-relaxed mb-4">
+            澜青旅行社由一群热爱无锡的旅游专家创立，我们致力于将无锡最美的景致、最深厚的文化底蕴展现给每一位游客。
+          </p>
+          <p class="text-white/70 leading-relaxed mb-4">
+            从鼋头渚的太湖烟波到灵山大佛的庄严慈悲，从拈花湾的禅意慢生活到惠山古镇的江南韵味——每一条路线都经过我们的精心设计，每一个细节都力求完美。
+          </p>
+          <p class="text-white/70 leading-relaxed mb-6">
+            电话：400-858-0518 | 邮箱：932168783@qq.com
+          </p>
+          <div class="flex flex-wrap gap-4">
+            <a href="/tours" class="inline-flex items-center justify-center rounded-xl bg-[#0077b6] hover:bg-[#005f8a] text-white px-6 py-3 font-medium transition">查看路线</a>
+            <a href="/contact" class="inline-flex items-center justify-center rounded-xl bg-stone-700 hover:bg-stone-800 text-white px-6 py-3 font-medium transition">联系我们</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="relative py-16 md:py-20 overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4 text-center">
+      <h2 class="text-3xl md:text-4xl font-semibold text-white mb-4">准备好探索无锡了吗？</h2>
+      <p class="text-white/70 max-w-xl mx-auto mb-8">立即联系澜青旅行社，开启您的太湖明珠之旅！</p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="/booking" class="inline-flex items-center justify-center rounded-xl bg-[#0077b6] hover:bg-[#005f8a] text-white px-6 py-3 font-medium transition">立即预订</a>
+        <a href="tel:400-858-0518" class="inline-flex items-center justify-center rounded-xl bg-stone-700 hover:bg-stone-800 text-white px-6 py-3 font-medium transition">电话咨询：400-858-0518</a>
+      </div>
+    </div>
+  </section>
+</MainLayout>

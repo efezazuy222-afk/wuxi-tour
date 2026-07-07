@@ -1,0 +1,15 @@
+---
+import Button from "./Button.astro";
+const { id = "cta", title = "准备好探索无锡了吗？", description = "立即联系澜青旅行社，开启您的太湖明珠之旅！" } = Astro.props;
+---
+
+<section id={id} class="relative py-16 md:py-20 overflow-hidden">
+  <div class="max-w-6xl mx-auto px-4 text-center">
+    <h2 class="text-3xl md:text-4xl font-semibold text-white mb-4">{title}</h2>
+    <p class="text-white/70 max-w-xl mx-auto mb-8">{description}</p>
+    <div class="flex flex-wrap justify-center gap-4">
+      <Button href="/booking" label="立即预订" className="bg-[#0077b6] hover:bg-[#005f8a] text-white" />
+      <Button href="tel:400-858-0518" label="电话咨询：400-858-0518" className="bg-stone-700 hover:bg-stone-800 text-white" />
+    </div>
+  </div>
+</section>

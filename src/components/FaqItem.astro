@@ -1,0 +1,27 @@
+---
+import { Icon } from "astro-icon/components";
+
+interface FaqItemProps {
+  question: string;
+  answer: string;
+}
+
+const { question, answer } = Astro.props as FaqItemProps;
+---
+
+<div x-data="{ open: false }" class="rounded-2xl bg-stone-900/60 border border-white/5 overflow-hidden transition">
+  <button
+    @click="open = !open"
+    class="flex w-full items-center justify-between px-6 py-4 text-left"
+  >
+    <span class="text-white font-medium">{question}</span>
+    <Icon
+      name="bi:chevron-down"
+      class="text-white/50 text-xl transition"
+      x-bind:class="open ? 'rotate-180' : ''"
+    />
+  </button>
+  <div x-show="open" x-collapse class="px-6 pb-4">
+    <p class="text-white/60 leading-relaxed">{answer}</p>
+  </div>
+</div>

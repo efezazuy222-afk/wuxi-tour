@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://wuxidaoyou.com/sitemap-index.xml

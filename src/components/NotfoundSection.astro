@@ -1,0 +1,17 @@
+---
+import Button from "./Button.astro";
+---
+
+<section class="relative flex min-h-[70vh] items-center py-16">
+  <div class="max-w-lg mx-auto px-4 text-center">
+    <h1 class="text-8xl font-bold mb-4" style="color: #0077b6;">404</h1>
+    <h2 class="text-2xl font-semibold text-white mb-4">页面未找到</h2>
+    <p class="text-white/60 mb-4">
+      抱歉，您访问的页面不存在。可能是链接已失效或地址输入有误。您可以返回首页浏览无锡旅游路线，或拨打 400-858-0518 咨询。
+    </p>
+    <div class="flex justify-center gap-4">
+      <Button href="/" label="返回首页" className="bg-[#0077b6] hover:bg-[#005f8a] text-white" />
+      <Button href="/tours" label="浏览路线" className="bg-stone-700 hover:bg-stone-800 text-white" />
+    </div>
+  </div>
+</section>

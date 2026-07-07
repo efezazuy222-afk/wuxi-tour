@@ -1,0 +1,42 @@
+---
+import WhyCard from "./WhyCard.astro";
+const { id = "why", title = "为什么选择澜青旅行社？" } = Astro.props;
+
+const reasons = [
+  {
+    icon: "bi:people",
+    title: "专业导游团队",
+    description: "所有导游均为无锡本地持证导游，熟悉无锡历史文化，讲解生动有趣。"
+  },
+  {
+    icon: "bi:shield-check",
+    title: "品质保证",
+    description: "正规旅行社资质，全程透明消费，无隐形购物，让您安心出游。"
+  },
+  {
+    icon: "bi:compass",
+    title: "深度体验",
+    description: "不走马观花，每一条路线都精心设计，带您发现无锡的独特魅力。"
+  },
+  {
+    icon: "bi:headset",
+    title: "24小时客服",
+    description: "行程中遇到任何问题，随时拨打 400-858-0518，我们立即为您解决。"
+  },
+];
+---
+
+<section id={id} class="relative py-16 md:py-20 overflow-hidden">
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="mb-12 text-center">
+      <h2 class="text-3xl md:text-4xl font-semibold text-white">
+        {title}
+      </h2>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      {reasons.map((reason) => (
+        <WhyCard icon={reason.icon} title={reason.title} description={reason.description} />
+      ))}
+    </div>
+  </div>
+</section>

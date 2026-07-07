@@ -1,0 +1,54 @@
+---
+const { id = "booking-form" } = Astro.props;
+---
+
+<section id={id} class="relative py-16 md:py-20 overflow-hidden">
+  <div class="max-w-2xl mx-auto px-4">
+    <form class="space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-white/70 text-sm mb-2">姓名</label>
+          <input type="text" placeholder="请输入您的姓名" class="w-full rounded-xl bg-stone-800/60 border border-white/10 px-4 py-3 text-white placeholder:text-white/30 focus:outline-none focus:border-[#0077b6]" />
+        </div>
+        <div>
+          <label class="block text-white/70 text-sm mb-2">联系电话</label>
+          <input type="tel" placeholder="请输入手机号码" class="w-full rounded-xl bg-stone-800/60 border border-white/10 px-4 py-3 text-white placeholder:text-white/30 focus:outline-none focus:border-[#0077b6]" />
+        </div>
+      </div>
+      <div>
+        <label class="block text-white/70 text-sm mb-2">邮箱</label>
+        <input type="email" placeholder="请输入邮箱地址" class="w-full rounded-xl bg-stone-800/60 border border-white/10 px-4 py-3 text-white placeholder:text-white/30 focus:outline-none focus:border-[#0077b6]" />
+      </div>
+      <div>
+        <label class="block text-white/70 text-sm mb-2">选择路线</label>
+        <select class="w-full rounded-xl bg-stone-800/60 border border-white/10 px-4 py-3 text-white focus:outline-none focus:border-[#0077b6]">
+          <option value="">请选择旅游路线</option>
+          <option value="1">鼋头渚·太湖精华一日游</option>
+          <option value="2">灵山大佛·祈福之旅</option>
+          <option value="3">拈花湾·禅意慢生活体验</option>
+          <option value="4">三国水浒城·穿越之旅</option>
+          <option value="5">蠡园·惠山古镇文化游</option>
+          <option value="6">荡口古镇·水乡风情游</option>
+          <option value="7">宜兴竹海·陶都文化探秘</option>
+          <option value="8">无锡全景三日游</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-white/70 text-sm mb-2">出行人数</label>
+        <input type="number" min="1" max="20" placeholder="几人出行？" class="w-full rounded-xl bg-stone-800/60 border border-white/10 px-4 py-3 text-white placeholder:text-white/30 focus:outline-none focus:border-[#0077b6]" />
+      </div>
+      <div>
+        <label class="block text-white/70 text-sm mb-2">出行日期</label>
+        <input type="date" class="w-full rounded-xl bg-stone-800/60 border border-white/10 px-4 py-3 text-white focus:outline-none focus:border-[#0077b6]" />
+      </div>
+      <div>
+        <label class="block text-white/70 text-sm mb-2">备注</label>
+        <textarea rows="3" placeholder="其他需求或备注" class="w-full rounded-xl bg-stone-800/60 border border-white/10 px-4 py-3 text-white placeholder:text-white/30 focus:outline-none focus:border-[#0077b6]"></textarea>
+      </div>
+      <button type="submit" class="w-full rounded-xl bg-[#0077b6] hover:bg-[#005f8a] text-white py-4 font-semibold text-lg transition">
+        提交预订
+      </button>
+      <p class="text-center text-white/40 text-sm">提交后，我们的旅行顾问将在24小时内与您联系确认。咨询热线：400-858-0518</p>
+    </form>
+  </div>
+</section>

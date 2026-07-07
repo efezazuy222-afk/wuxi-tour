@@ -1,0 +1,68 @@
+---
+import MainLayout from "@src/layouts/MainLayout.astro";
+---
+
+<MainLayout title="联系我们 | 澜青旅行社" description="联系我们：电话 400-858-0518，邮箱 932168783@qq.com。澜青旅行社为您提供无锡旅游咨询与服务。">
+  <section class="relative pt-20 pb-10 overflow-hidden">
+    <div class="max-w-3xl mx-auto px-4 text-center">
+      <h1 class="text-4xl md:text-5xl font-semibold text-white mb-4">联系我们</h1>
+      <p class="text-white/60 text-lg">有任何问题欢迎随时联系我们，澜青旅行社的旅行顾问将为您提供贴心服务。</p>
+    </div>
+  </section>
+  <section class="relative py-16 md:py-20 overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+        <div>
+          <h3 class="text-2xl font-semibold text-white mb-6">联系方式</h3>
+          <div class="space-y-4">
+            <div class="flex items-center gap-4 text-white/80">
+              <div class="text-[#0077b6] text-xl">📞</div>
+              <div>
+                <p class="text-sm text-white/50">电话</p>
+                <p class="font-medium">400-858-0518</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-4 text-white/80">
+              <div class="text-[#f48fb1] text-xl">✉️</div>
+              <div>
+                <p class="text-sm text-white/50">邮箱</p>
+                <p class="font-medium">932168783@qq.com</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-4 text-white/80">
+              <div class="text-[#00b4d8] text-xl">📍</div>
+              <div>
+                <p class="text-sm text-white/50">地址</p>
+                <p class="font-medium">江苏省无锡市</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-4 text-white/80">
+              <div class="text-[#0077b6] text-xl">🕐</div>
+              <div>
+                <p class="text-sm text-white/50">工作时间</p>
+                <p class="font-medium">周一至周日 8:00-20:00</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h3 class="text-2xl font-semibold text-white mb-6">在线留言</h3>
+          <form class="space-y-4">
+            <div>
+              <input type="text" placeholder="您的姓名" class="w-full rounded-xl bg-stone-800/60 border border-white/10 px-4 py-3 text-white placeholder:text-white/30 focus:outline-none focus:border-[#0077b6]" />
+            </div>
+            <div>
+              <input type="tel" placeholder="联系电话" class="w-full rounded-xl bg-stone-800/60 border border-white/10 px-4 py-3 text-white placeholder:text-white/30 focus:outline-none focus:border-[#0077b6]" />
+            </div>
+            <div>
+              <textarea rows="4" placeholder="留言内容" class="w-full rounded-xl bg-stone-800/60 border border-white/10 px-4 py-3 text-white placeholder:text-white/30 focus:outline-none focus:border-[#0077b6]"></textarea>
+            </div>
+            <button type="submit" class="rounded-xl bg-[#0077b6] hover:bg-[#005f8a] text-white px-6 py-3 font-medium transition">
+              发送留言
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</MainLayout>

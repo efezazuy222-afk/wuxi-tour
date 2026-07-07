@@ -1,0 +1,99 @@
+---
+export interface FooterLink {
+  label: string;
+  href?: string;
+}
+
+export interface FooterSection {
+  title: string;
+  links?: FooterLink[];
+  items?: string[];
+  description?: string;
+  span?: number;
+}
+
+export interface FooterProps {
+  backgroundImage: string;
+  about: {
+    title: string;
+    description: string;
+  };
+  navigation: FooterLink[];
+  destinations: string[];
+  copyright: string;
+}
+
+const props = Astro.props as FooterProps;
+const {
+  backgroundImage,
+  about,
+  navigation,
+  destinations,
+  copyright,
+} = props;
+---
+
+<footer class="relative mb-4 overflow-hidden">
+  <div class="relative mx-auto max-w-6xl px-4">
+    <div
+      class="relative overflow-hidden rounded-3xl bg-stone-900/40 p-10 text-white backdrop-blur"
+      style={`background-image:url('${backgroundImage}'); background-size:cover; background-position:center;`}
+    >
+      <!-- Overlay -->
+      <div class="absolute inset-0 bg-linear-to-t from-black/90 to-stone-950/85"></div>
+
+      <!-- Content -->
+      <div class="relative grid grid-cols-1 gap-10 md:grid-cols-4">
+        <!-- About -->
+        <div class="md:col-span-2 md:pe-12">
+          <h3 class="mb-4 text-lg font-semibold">
+            {about.title}
+          </h3>
+          <p class="leading-relaxed text-white/70">
+            {about.description}
+          </p>
+          <div class="mt-4 space-y-2 text-white/60 text-sm">
+            <p>📞 电话：400-858-0518</p>
+            <p>✉️ 邮箱：932168783@qq.com</p>
+          </div>
+        </div>
+
+        <!-- Navigation -->
+        <div>
+          <h3 class="mb-4 text-lg font-semibold">导航</h3>
+          <ul class="space-y-2 text-white/80">
+            {navigation.map((item) => (
+              <li>
+                {item.href ? (
+                  <a
+                    href={item.href}
+                    class="transition hover:text-white"
+                  >
+                    {item.label}
+                  </a>
+                ) : (
+                  <span>{item.label}</span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <!-- Popular Destinations -->
+        <div>
+          <h3 class="mb-4 text-lg font-semibold">热门景点</h3>
+          <ul class="space-y-2 text-white/70 text-sm">
+            {destinations.map((dest) => (
+              <li>{dest}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <!-- Copyright -->
+      <div class="relative mt-10 border-t border-white/10 pt-6 text-center text-sm text-white/50">
+        {copyright}
+      </div>
+    </div>
+  </div>
+</footer>

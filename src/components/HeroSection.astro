@@ -1,0 +1,109 @@
+---
+import { Icon } from "astro-icon/components";
+import Button from "./Button.astro";
+
+export interface HeroAvatar {
+  src: string;
+  alt: string;
+}
+
+export interface HeroCTA {
+  label: string;
+  href: string;
+  className?: string;
+}
+
+export interface HeroSectionProps {
+  id?: string;
+  backgroundImage: string;
+  badgeText: string;
+  title: string;
+  description: string;
+  avatars: HeroAvatar[];
+  reviewText: string;
+  rating?: number;
+  ctas: HeroCTA[];
+}
+
+const props = Astro.props as HeroSectionProps;
+const {
+  id = "home",
+  backgroundImage,
+  badgeText,
+  title,
+  description,
+  avatars,
+  reviewText,
+  rating = 5,
+  ctas,
+} = props;
+---
+
+<section
+  id={id}
+  class="relative flex min-h-[90vh] items-center overflow-hidden py-16"
+  style={`background-image:url('${backgroundImage}');background-size:cover;background-position:center;`}
+>
+  <!-- Overlay -->
+  <div class="absolute inset-0 bg-black/55"></div>
+  <div class="absolute inset-x-0 bottom-0 h-20 bg-linear-to-b from-transparent to-stone-950/70"></div>
+
+  <div class="relative z-20 w-full">
+    <div class="mx-auto max-w-6xl px-4 py-16 lg:py-24">
+      <div class="max-w-2xl">
+
+        <!-- Badge -->
+        <span
+          class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/50 px-6 py-2 text-sm text-stone-800"
+        >
+          {badgeText}
+        </span>
+
+        <!-- Title -->
+        <h1
+          class="mt-4 text-4xl font-semibold tracking-tight text-white drop-shadow-lg sm:text-5xl"
+        >
+          {title}
+        </h1>
+
+        <!-- Description -->
+        <p class="mt-4 text-base leading-relaxed text-white/90 drop-shadow sm:text-lg">
+          {description}
+        </p>
+
+        <!-- Reviews -->
+        <div class="flex items-center gap-4 pt-4">
+          <div class="flex -space-x-3">
+            {avatars.map((avatar) => (
+              <img
+                src={avatar.src}
+                alt={avatar.alt}
+                class="h-12 w-12 rounded-full bg-stone-800 border-2 border-white/50 object-cover"
+              />
+            ))}
+          </div>
+          <div class="flex items-center gap-1">
+            {[...Array(5)].map((_, i) => (
+              <Icon
+                name={i < rating ? "bi:star-fill" : "bi:star"}
+                class={i < rating ? "text-amber-400" : "text-white/30"}
+              />
+            ))}
+          </div>
+          <span class="text-sm text-white/80 drop-shadow">{reviewText}</span>
+        </div>
+
+        <!-- CTAs -->
+        <div class="mt-8 flex flex-wrap gap-4">
+          {ctas.map((cta) => (
+            <Button
+              href={cta.href}
+              label={cta.label}
+              className={cta.className}
+            />
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

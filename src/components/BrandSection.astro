@@ -1,0 +1,16 @@
+---
+const { id = "brands" } = Astro.props;
+---
+
+<section id={id} class="relative py-12 overflow-hidden">
+  <div class="max-w-6xl mx-auto px-4 text-center">
+    <p class="text-white/40 text-sm mb-6">合作伙伴</p>
+    <div class="flex flex-wrap justify-center items-center gap-8 opacity-40">
+      <span class="text-white/30 text-lg font-light">携程</span>
+      <span class="text-white/30 text-lg font-light">美团</span>
+      <span class="text-white/30 text-lg font-light">飞猪</span>
+      <span class="text-white/30 text-lg font-light">同程</span>
+      <span class="text-white/30 text-lg font-light">途牛</span>
+    </div>
+  </div>
+</section>

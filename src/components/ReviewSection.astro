@@ -1,0 +1,59 @@
+---
+import ReviewCard from "./ReviewCard.astro";
+const { id = "reviews" } = Astro.props;
+
+const reviews = [
+  {
+    name: "张明",
+    location: "上海",
+    avatar: "/img/male1.jpg",
+    rating: 5,
+    text: "通过澜青旅行社预定了无锡三日游，非常满意！鼋头渚的樱花太美了，灵山大佛让人震撼，拈花湾的禅意氛围特别好。导游讲解生动有趣，下次还选澜青！"
+  },
+  {
+    name: "李芳",
+    location: "北京",
+    avatar: "/img/female1.jpg",
+    rating: 5,
+    text: "带父母去无锡旅游，选择了澜青旅行社的深度游。导游对无锡历史非常了解，老人听得津津有味。服务很贴心，强烈推荐！"
+  },
+  {
+    name: "王强",
+    location: "广州",
+    avatar: "/img/male2.jpg",
+    rating: 5,
+    text: "灵山大佛真的太震撼了！感谢澜青旅行社的精心安排。全程没有任何购物环节，纯玩体验很棒。400-858-0518这个电话我存了！"
+  },
+  {
+    name: "赵雪",
+    location: "杭州",
+    avatar: "/img/female2.jpg",
+    rating: 5,
+    text: "春天去鼋头渚看樱花，选择了澜青的摄影团。导游还帮忙找最佳拍摄角度，出片效果超棒！感谢澜青旅行社。"
+  },
+  {
+    name: "陈伟",
+    location: "深圳",
+    avatar: "/img/male3.jpg",
+    rating: 5,
+    text: "公司团建选择了澜青旅行社的拈花湾禅意之旅，大家玩得非常开心。行程安排合理，禅修体验让人放松身心。"
+  },
+  {
+    name: "刘娜",
+    location: "成都",
+    avatar: "/img/female3.jpg",
+    rating: 5,
+    text: "带孩子去三国水浒城，澜青的研学深度游太棒了！讲解员生动有趣，孩子学到了很多历史知识。手作体验环节孩子特别喜欢！"
+  },
+];
+---
+
+<section id={id} class="relative py-16 md:py-20 overflow-hidden">
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {reviews.map((review) => (
+        <ReviewCard name={review.name} location={review.location} avatar={review.avatar} rating={review.rating} text={review.text} />
+      ))}
+    </div>
+  </div>
+</section>

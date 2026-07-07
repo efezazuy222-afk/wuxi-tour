@@ -1,0 +1,24 @@
+---
+import Button from "./Button.astro";
+const { backgroundImage = "/img/hero-sea.jpg" } = Astro.props;
+---
+
+<section
+  class="relative flex min-h-[60vh] items-center overflow-hidden py-16"
+  style={`background-image:url('${backgroundImage}');background-size:cover;background-position:center;`}
+>
+  <div class="absolute inset-0 bg-black/55"></div>
+  <div class="relative z-20 w-full">
+    <div class="mx-auto max-w-6xl px-4 text-center">
+      <h1 class="text-4xl md:text-5xl font-bold text-white drop-shadow-lg">
+        关于澜青旅行社
+      </h1>
+      <p class="mt-4 text-lg text-white/90 max-w-2xl mx-auto drop-shadow">
+        深耕无锡旅游多年，用心服务每一位游客，让您的无锡之旅终身难忘。
+      </p>
+      <div class="mt-8">
+        <Button href="/booking" label="立即预订" className="bg-[#0077b6] hover:bg-[#005f8a] text-white" />
+      </div>
+    </div>
+  </div>
+</section>

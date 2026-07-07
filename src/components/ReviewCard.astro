@@ -1,0 +1,32 @@
+---
+import { Icon } from "astro-icon/components";
+
+interface ReviewCardProps {
+  name: string;
+  location: string;
+  avatar: string;
+  rating: number;
+  text: string;
+}
+
+const { name, location, avatar, rating, text } = Astro.props as ReviewCardProps;
+---
+
+<div class="rounded-2xl bg-stone-900/60 border border-white/5 p-6">
+  <div class="flex items-center gap-3 mb-4">
+    <img src={avatar} alt={name} class="w-12 h-12 rounded-full object-cover" />
+    <div>
+      <p class="text-white font-medium">{name}</p>
+      <p class="text-white/50 text-sm">来自 {location}</p>
+    </div>
+    <div class="ml-auto flex gap-0.5">
+      {[...Array(5)].map((_, i) => (
+        <Icon
+          name={i < rating ? "bi:star-fill" : "bi:star"}
+          class={i < rating ? "text-amber-400" : "text-white/20"}
+        />
+      ))}
+    </div>
+  </div>
+  <p class="text-white/70 leading-relaxed text-sm">"{text}"</p>
+</div>

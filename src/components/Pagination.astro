@@ -1,0 +1,110 @@
+---
+import { Icon } from "astro-icon/components";
+
+export interface Props {
+  current第: number;
+  total第s: number;
+  basePath?: string; // default "/blog"
+}
+
+const { current第, total第s, basePath = "/blog" } = Astro.props;
+
+const get第Url = (page: number) => {
+  if (page === 1) return basePath;
+  return `${basePath}/page/${page}`;
+};
+
+// =========================
+// Pagination Logic (UNCHANGED)
+// =========================
+const get第Numbers = () => {
+  const delta = 2;
+  const range: number[] = [];
+  const rangeWithDots: (number | string)[] = [];
+
+  for (
+    let i = Math.max(2, current第 - delta);
+    i <= Math.min(total第s - 1, current第 + delta);
+    i++
+  ) {
+    range.push(i);
+  }
+
+  if (current第 - delta > 2) {
+    rangeWithDots.push(1, "...");
+  } else {
+    rangeWithDots.push(1);
+  }
+
+  rangeWithDots.push(...range);
+
+  if (current第 + delta < total第s - 1) {
+    rangeWithDots.push("...", total第s);
+  } else if (total第s > 1) {
+    rangeWithDots.push(total第s);
+  }
+
+  return rangeWithDots;
+};
+
+const pages = get第Numbers();
+---
+
+<nav class="flex items-center gap-2" aria-label="Pagination">
+
+  <!-- 上一页 -->
+  {current第 > 1 ? (
+    <a
+      href={get第Url(current第 - 1)}
+      aria-label="上一页 page"
+      class="size-10 flex items-center justify-center rounded-lg border border-white/20 text-white/70 hover:text-white hover:bg-white/10 transition"
+    >
+      <Icon name="bi:chevron-left" />
+    </a>
+  ) : (
+    <span
+      class="size-10 flex items-center justify-center rounded-lg border border-white/10 text-white/30 cursor-not-allowed"
+    >
+      <Icon name="bi:chevron-left" />
+    </span>
+  )}
+
+  <!-- 第s -->
+  {pages.map((page) =>
+    page === "..." ? (
+      <span class="size-10 flex items-center justify-center text-white/40">
+        …
+      </span>
+    ) : (
+      <a
+        href={get第Url(page as number)}
+        aria-label={`第 ${page}`}
+        aria-current={current第 === page ? "page" : undefined}
+        class={`size-10 flex items-center justify-center rounded-lg font-semibold transition ${
+          current第 === page
+            ? "bg-white text-black"
+            : "border border-white/20 text-white/70 hover:text-white hover:bg-white/10"
+        }`}
+      >
+        {page}
+      </a>
+    )
+  )}
+
+  <!-- 下一页 -->
+  {current第 < total第s ? (
+    <a
+      href={get第Url(current第 + 1)}
+      aria-label="下一页 page"
+      class="size-10 flex items-center justify-center rounded-lg border border-white/20 text-white/70 hover:text-white hover:bg-white/10 transition"
+    >
+      <Icon name="bi:chevron-right" />
+    </a>
+  ) : (
+    <span
+      class="size-10 flex items-center justify-center rounded-lg border border-white/10 text-white/30 cursor-not-allowed"
+    >
+      <Icon name="bi:chevron-right" />
+    </span>
+  )}
+</nav>

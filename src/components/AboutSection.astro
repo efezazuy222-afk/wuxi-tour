@@ -1,0 +1,35 @@
+---
+import { Icon } from "astro-icon/components";
+import Button from "./Button.astro";
+const { id = "about" } = Astro.props;
+---
+
+<section id={id} class="relative py-16 md:py-20 overflow-hidden">
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+      <div>
+        <div class="rounded-2xl w-full h-64 bg-stone-800/60 border border-white/5 flex items-center justify-center">
+          <span class="text-white/30 text-lg">无锡太湖风光</span>
+        </div>
+      </div>
+      <div>
+        <h2 class="text-3xl md:text-4xl font-semibold text-white mb-6">
+          深耕无锡·用心服务
+        </h2>
+        <p class="text-white/70 leading-relaxed mb-4">
+          澜青旅行社由一群热爱无锡的旅游专家创立，我们致力于将无锡最美的景致、最深厚的文化底蕴展现给每一位游客。
+        </p>
+        <p class="text-white/70 leading-relaxed mb-4">
+          从鼋头渚的太湖烟波到灵山大佛的庄严慈悲，从拈花湾的禅意慢生活到三国水浒城的千古传奇——每一条路线都经过我们的精心设计，每一个细节都力求完美。
+        </p>
+        <p class="text-white/70 leading-relaxed mb-6">
+          电话：400-858-0518 | 邮箱：932168783@qq.com
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <Button href="/tours" label="查看路线" className="bg-[#0077b6] hover:bg-[#005f8a] text-white" />
+          <Button href="/contact" label="联系我们" className="bg-stone-700 hover:bg-stone-800 text-white" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

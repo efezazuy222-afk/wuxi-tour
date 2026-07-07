@@ -1,0 +1,60 @@
+---
+import { Icon } from "astro-icon/components";
+---
+
+<section class="relative py-16 md:py-20 overflow-hidden">
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+      <div>
+        <h3 class="text-2xl font-semibold text-white mb-6">联系方式</h3>
+        <div class="space-y-4">
+          <div class="flex items-center gap-4 text-white/80">
+            <Icon name="bi:telephone" class="text-xl" style="color: #0077b6" />
+            <div>
+              <p class="text-sm text-white/50">电话</p>
+              <p class="font-medium">400-858-0518</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-4 text-white/80">
+            <Icon name="bi:envelope" class="text-xl" style="color: #f48fb1" />
+            <div>
+              <p class="text-sm text-white/50">邮箱</p>
+              <p class="font-medium">932168783@qq.com</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-4 text-white/80">
+            <Icon name="bi:geo-alt" class="text-xl" style="color: #00b4d8" />
+            <div>
+              <p class="text-sm text-white/50">地址</p>
+              <p class="font-medium">江苏省无锡市</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-4 text-white/80">
+            <Icon name="bi:clock" class="text-xl" style="color: #0077b6" />
+            <div>
+              <p class="text-sm text-white/50">工作时间</p>
+              <p class="font-medium">周一至周日 8:00-20:00</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h3 class="text-2xl font-semibold text-white mb-6">在线留言</h3>
+        <form class="space-y-4">
+          <div>
+            <input type="text" placeholder="您的姓名" class="w-full rounded-xl bg-stone-800/60 border border-white/10 px-4 py-3 text-white placeholder:text-white/30 focus:outline-none focus:border-[#0077b6]" />
+          </div>
+          <div>
+            <input type="tel" placeholder="联系电话" class="w-full rounded-xl bg-stone-800/60 border border-white/10 px-4 py-3 text-white placeholder:text-white/30 focus:outline-none focus:border-[#0077b6]" />
+          </div>
+          <div>
+            <textarea rows="4" placeholder="留言内容" class="w-full rounded-xl bg-stone-800/60 border border-white/10 px-4 py-3 text-white placeholder:text-white/30 focus:outline-none focus:border-[#0077b6]"></textarea>
+          </div>
+          <button type="submit" class="rounded-xl bg-[#0077b6] hover:bg-[#005f8a] text-white px-6 py-3 font-medium transition">
+            发送留言
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>

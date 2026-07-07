@@ -1,0 +1,78 @@
+---
+import { Icon } from "astro-icon/components";
+
+interface TourCardProps {
+  tour: {
+    id: string;
+    data: {
+      title: string;
+      category: string;
+      description: string;
+      cover: string;
+      duration: string;
+      location: string;
+      price: number;
+      pricing: Array<{ label: string; price: number; }>;
+      rating?: number;
+      reviews?: number;
+    };
+  };
+}
+
+const { tour } = Astro.props as TourCardProps;
+const { data, id } = tour;
+const slug = id && id.replace ? id.replace(/\.mdx$/, '') : tour.slug;
+---
+
+<a
+  href={`/tours/${slug}`}
+  class="group relative flex flex-col overflow-hidden rounded-2xl bg-stone-900/60 border border-white/5 transition hover:bg-stone-800/60"
+>
+  <!-- Image -->
+  <div class="relative aspect-[4/3] overflow-hidden">
+    <img
+      src={data.cover}
+      alt={data.title}
+      class="h-full w-full object-cover transition duration-500 group-hover:scale-110"
+    />
+    <!-- Overlay -->
+    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+
+    <!-- Badge -->
+    <span class="absolute top-3 left-3 rounded-full bg-[#0077b6]/80 px-3 py-1 text-xs font-medium text-white backdrop-blur">
+      {data.category}
+    </span>
+
+    <!-- Rating -->
+    {data.rating && (
+      <div class="absolute top-3 right-3 flex items-center gap-1 rounded-full bg-black/50 px-2 py-1 text-xs text-white backdrop-blur">
+        <Icon name="bi:star-fill" class="text-amber-400 text-xs" />
+        <span>{data.rating}</span>
+        {data.reviews && <span>({data.reviews})</span>}
+      </div>
+    )}
+  </div>
+
+  <!-- Content -->
+  <div class="flex flex-1 flex-col p-4">
+    <h3 class="text-lg font-semibold text-white group-hover:text-[#f48fb1] transition">
+      {data.title}
+    </h3>
+    <p class="mt-1 text-sm text-white/60 line-clamp-2">{data.description}</p>
+
+    <div class="mt-auto pt-4 flex items-center justify-between">
+      <div class="flex items-center gap-2 text-xs text-white/50">
+        <Icon name="bi:clock" />
+        <span>{data.duration}</span>
+        <Icon name="bi:geo-alt" />
+        <span>{data.location}</span>
+      </div>
+      <div class="text-right">
+        <span class="text-lg font-bold text-[#f48fb1]">
+          ¥{data.price}
+        </span>
+        <span class="text-xs text-white/40">/人起</span>
+      </div>
+    </div>
+  </div>
+</a>

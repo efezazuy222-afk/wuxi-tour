@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a365d;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0f172a;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#3b82f6;stop-opacity:0.8" />
+      <stop offset="100%" style="stop-color:#8b5cf6;stop-opacity:0.8" />
+    </linearGradient>
+    <filter id="shadow">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)" />
+  <circle cx="680" cy="90" r="160" fill="#ffffff" opacity="0.03" />
+  <circle cx="120" cy="510" r="240" fill="#ffffff" opacity="0.02" />
+  <circle cx="400" cy="300" r="80" fill="url(#accent)" opacity="0.15" />
+  <polygon points="0,600 120,330 240,420 360,300 480,390 640,240 800,600" fill="#ffffff" opacity="0.05" />
+  <text x="400" y="240" text-anchor="middle" font-family="sans-serif" font-size="48" font-weight="bold" fill="#ffffff" filter="url(#shadow)">无锡美食</text>
+  <text x="400" y="300" text-anchor="middle" font-family="sans-serif" font-size="24" fill="#94a3b8">甜在心头</text>
+  <text x="400" y="340" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#64748b">澜青旅行社 · 无锡旅游攻略</text>
+  <rect x="280" y="390" width="240" height="3" rx="1.5" fill="url(#accent)" />
+  <text x="40" y="558" font-family="sans-serif" font-size="12" fill="#64748b">澜青旅行社</text>
+</svg>

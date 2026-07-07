@@ -1,0 +1,47 @@
+---
+import { Icon } from "astro-icon/components";
+
+interface BlogCardProps {
+  post: {
+    id: string;
+    data: {
+      title: string;
+      description: string;
+      cover: string;
+      date: string;
+      category: string;
+      readTime: number;
+      author: {
+        name: string;
+      };
+    };
+  };
+}
+
+const { post } = Astro.props as BlogCardProps;
+const { data, id } = post;
+const slug = id && id.replace ? id.replace(/\.mdx$/, '') : post.slug;
+---
+
+<a href={`/blogs/${slug}`} class="group relative flex flex-col overflow-hidden rounded-2xl bg-stone-900/60 border border-white/5 transition hover:bg-stone-800/60">
+  <div class="relative aspect-[16/9] overflow-hidden">
+    <img src={data.cover} alt={data.title} class="h-full w-full object-cover transition duration-500 group-hover:scale-110" />
+    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+    <span class="absolute top-3 left-3 rounded-full bg-[#0077b6]/80 px-3 py-1 text-xs font-medium text-white backdrop-blur">
+      {data.category}
+    </span>
+  </div>
+  <div class="flex flex-1 flex-col p-4">
+    <h3 class="text-lg font-semibold text-white group-hover:text-[#f48fb1] transition line-clamp-2">
+      {data.title}
+    </h3>
+    <p class="mt-2 text-sm text-white/60 line-clamp-2">{data.description}</p>
+    <div class="mt-auto pt-4 flex items-center justify-between text-xs text-white/50">
+      <span>{data.date}</span>
+      <div class="flex items-center gap-1">
+        <Icon name="bi:clock" />
+        <span>{data.readTime} 分钟阅读</span>
+      </div>
+    </div>
+  </div>
+</a>

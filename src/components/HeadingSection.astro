@@ -1,0 +1,14 @@
+---
+interface HeadingSectionProps {
+  title: string;
+  description?: string;
+}
+const { title, description } = Astro.props as HeadingSectionProps;
+---
+
+<section class="relative pt-20 pb-10 overflow-hidden">
+  <div class="max-w-3xl mx-auto px-4 text-center">
+    <h1 class="text-4xl md:text-5xl font-semibold text-white mb-4">{title}</h1>
+    {description && <p class="text-white/60 text-lg">{description}</p>}
+  </div>
+</section>

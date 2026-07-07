@@ -1,0 +1,34 @@
+---
+import MainLayout from "@src/layouts/MainLayout.astro";
+import TourCard from "@src/components/TourCard.astro";
+import Pagination from "@src/components/Pagination.astro";
+import HeadingSection from "@src/components/HeadingSection.astro";
+
+import { getCollection } from "astro:content";
+
+const allTours = await getCollection("tours");
+
+const maxPerPage = 8;
+const currentPage = 1;
+const totalPages = Math.ceil(allTours.length / maxPerPage);
+const visibleTours = allTours.slice(0, maxPerPage);
+---
+
+<MainLayout title="无锡旅游路线 | 澜青旅行社" description="探索澜青旅行社精选的无锡旅游路线，鼋头渚、灵山大佛、拈花湾、三国水浒城等经典景点一网打尽。电话：400-858-0518">
+  <HeadingSection
+    title="无锡旅游路线"
+    description="精选无锡最具代表性的特色路线，带您领略太湖明珠的独特魅力。"
+  />
+  <section class="relative py-16 md:py-20 overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {visibleTours.map((tour) => <TourCard tour={tour} />)}
+      </div>
+      {totalPages > 1 && (
+        <div class="flex justify-center mt-16">
+          <Pagination currentPage={currentPage} totalPages={totalPages} basePath="tours" />
+        </div>
+      )}
+    </div>
+  </section>
+</MainLayout>
